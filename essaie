@@ -1,14 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ambre Schlatter</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambre Schlatter — Portfolio</title>
+  <style>
+    :root { --ink:#090a28; --pink:#ff2f78; --violet:#a8b8ff; --line:rgba(183,190,255,.2); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:#f3f0ff; font-family:Arial,Helvetica,sans-serif; background:#090b2c; }
+    .stars { position:fixed; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(circle at 10% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,#8fb8ff 0 1px,transparent 2px),radial-gradient(circle at 42% 55%,#fff 0 1px,transparent 2px),radial-gradient(circle at 68% 72%,#ffb0c7 0 1px,transparent 2px),linear-gradient(135deg,#090b2c,#18104a 55%,#0a0b2b); background-size:260px 260px,330px 330px,210px 210px,290px 290px,100% 100%; }
+    .waves { position:fixed; inset:-20vh -30vw; z-index:-1; opacity:.72; background:repeating-radial-gradient(ellipse at 120% 30%,transparent 0 28px,rgba(91,75,255,.9) 31px 34px,rgba(255,59,149,.65) 37px 40px,transparent 44px 75px); transform:rotate(-8deg); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1040px,calc(100% - 48px)); margin:auto; }
+    header, footer { height:72px; border-bottom:1px solid var(--line); display:flex; align-items:center; }
+    footer { border-bottom:0; border-top:1px solid var(--line); }
+    nav { display:flex; align-items:center; justify-content:space-between; width:100%; }
+    .brand { font-family:Georgia,'Times New Roman',serif; font-weight:bold; font-size:14px; }
+    .brand:before { content:""; display:inline-block; width:11px; height:11px; margin-right:9px; border-radius:50%; background:var(--pink); box-shadow:0 0 16px #ff6da4; }
+    .navlinks { display:flex; gap:34px; font-size:11px; color:#bbc1e3; }
+    .navlinks a:first-child { color:#fff; }
+    .hero { min-height:560px; display:grid; grid-template-columns:1.45fr .55fr; align-items:center; border-bottom:1px solid var(--line); }
+    .kicker,.section-kicker { color:var(--pink); text-transform:uppercase; letter-spacing:.28em; font-size:8px; margin-bottom:18px; }
+    h1,h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; margin:0; }
+    h1 { font-size:70px; line-height:.98; letter-spacing:-3px; }
+    h1 em,h2 em { color:var(--pink); font-weight:normal; }
+    .hero p { max-width:520px; color:#afb5d4; line-height:1.7; font-size:14px; }
+    .actions { display:flex; gap:12px; margin-top:25px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 20px; border:1px solid var(--line); border-radius:24px; font-size:11px; }
+    .btn.primary { border:0; background:var(--pink); color:#16051d; }
+    .stats { display:flex; gap:30px; margin-top:38px; }
+    .stat small { display:block; color:#858dad; text-transform:uppercase; letter-spacing:.12em; font-size:8px; margin-bottom:6px; }
+    .stat strong { font-size:10px; }
+    .orb { width:126px; height:126px; margin:auto; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff1cb,#ff7d9f 20%,#ef2c70 55%,#79194e); box-shadow:0 0 30px rgba(255,47,120,.35); }
+    .ticker { height:76px; display:flex; align-items:center; overflow:hidden; border-bottom:1px solid var(--line); }
+    .ticker div { white-space:nowrap; font-family:Georgia,serif; font-size:22px; font-style:italic; color:#7e84a8; word-spacing:32px; }
+    section { padding:92px 0; border-bottom:1px solid var(--line); }
+    .projects-head { display:grid; grid-template-columns:1fr 1fr; align-items:end; margin-bottom:42px; }
+    .projects-head h2 { font-size:54px; line-height:.95; }
+    .projects-head p { max-width:400px; color:#aeb4d2; line-height:1.7; font-size:12px; }
+    .project-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .project { position:relative; min-height:300px; overflow:hidden; border:1px solid var(--line); background:rgba(22,22,72,.42); }
+    .project:nth-child(3),.project:nth-child(4) { margin-top:-1px; }
+    .project-art { position:absolute; right:-20px; top:-20px; width:48%; height:76%; border-radius:50% 50% 20% 20%; transform:rotate(8deg); background:radial-gradient(circle at 45% 55%,#eab1df 0 8%,#a3a1ff 9% 48%,#7177dc 49% 52%,transparent 53%),linear-gradient(135deg,#4a51ae,#d18dd4); box-shadow:-25px 35px 70px rgba(129,95,255,.25); }
+    .project.red .project-art { background:radial-gradient(circle at 50% 60%,#8d3c62 0 15%,#fd7893 16% 48%,#ba6687 49% 52%,transparent 53%),linear-gradient(135deg,#a84f70,#ffb5b9); }
+    .project-info { position:absolute; left:26px; right:26px; bottom:24px; }
+    .project-info h3 { font-family:Georgia,serif; font-size:25px; margin:0 0 8px; }
+    .project-info p { max-width:300px; color:#babfd8; font-size:11px; line-height:1.6; }
+    .tags { display:flex; gap:12px; font-size:7px; color:#d0b9da; text-transform:uppercase; letter-spacing:.12em; }
+    .stage { min-height:410px; display:grid; place-items:center; text-align:left; }
+    .stage-box { width:min(760px,100%); border:1px solid var(--line); padding:55px 75px; background:rgba(15,11,55,.58); }
+    .stage-box h2 { font-size:48px; line-height:.95; }
+    .stage-box h2 em { display:block; }
+    .about-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:90px; align-items:start; }
+    .about-grid h2 { font-size:58px; line-height:.95; }
+    .initials { margin-top:60px; color:var(--pink); font-family:Georgia,serif; font-size:70px; font-style:italic; }
+    .bio { color:#bbc0da; line-height:1.75; font-size:13px; }
+    .bio strong { color:#fff; }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px; }
+    .info-card { min-height:88px; border:1px solid var(--line); padding:18px; background:rgba(15,15,55,.35); }
+    .info-card strong { display:block; font-size:11px; margin-bottom:7px; }
+    .info-card span { color:#9da4c5; font-size:9px; line-height:1.5; }
+    .contact-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:90px; }
+    .contact-grid h2 { font-size:58px; line-height:.95; }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    form input,form textarea { width:100%; border:1px solid var(--line); background:rgba(15,15,55,.5); color:#fff; padding:14px; font:11px Arial,sans-serif; outline:none; }
+    form textarea { height:130px; resize:vertical; grid-column:1/-1; }
+    form .full { grid-column:1/-1; }
+    form button { width:max-content; }
+    .footer-links { margin-left:auto; display:flex; gap:24px; color:#9ca2c4; font-size:8px; text-transform:uppercase; }
+    @media(max-width:760px){
+      .wrap{width:min(100% - 32px,1040px)} .navlinks{display:none} h1{font-size:48px}.hero{grid-template-columns:1fr;min-height:520px}.orb{display:none}.ticker div{font-size:18px}.projects-head,.about-grid,.contact-grid{grid-template-columns:1fr}.projects-head h2,.about-grid h2,.contact-grid h2{font-size:44px}.projects-head p{margin-top:20px}.project-grid{grid-template-columns:1fr}.project{min-height:280px}.about-grid,.contact-grid{gap:40px}.stage-box{padding:40px 24px}.stage-box h2{font-size:38px}.stats{gap:18px}.brand{font-size:12px}form{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-    <h1>Bonjour, je suis Ambre !</h1>
-    <p>Étudiante en design spécialisée en UX/UI.</p>
-    <h2>Mes projets</h2>
+  <div class="stars"></div><div class="waves"></div>
+  <div class="wrap">
+    <header><nav><a class="brand" href="#">Ambre Schlatter</a><div class="navlinks"><a href="#">Accueil</a><a href="#projects">Projets</a><a href="#about">À propos</a><a href="#contact">Contact</a></div></nav></header>
+    <main>
+      <div class="hero">
+        <div><div class="kicker">Finir son design, demain</div><h1>Des interfaces<br>qui gravitent<br>autour des <em>gens.</em></h1><p>Je m’appelle Ambre Schlatter, j’ai commencé des applications et des sites en portant attention aux personnes qui les utilisent : je les observe, je les écoute.</p><div class="actions"><a class="btn primary" href="#projects">Explorer mes projets →</a><a class="btn" href="#contact">Me contacter</a></div><div class="stats"><div class="stat"><small>Statut</small><strong>EN FORMATION</strong></div><div class="stat"><small>Recherche</small><strong>STAGE / ALTERNANCE</strong></div><div class="stat"><small>Discipline</small><strong>4 PROJETS</strong></div></div></div>
+        <div class="orb"></div>
+      </div>
+      <div class="ticker"><div>Recherche utilisateur &nbsp; • &nbsp; Wireframes &nbsp; • &nbsp; Prototypage &nbsp; • &nbsp; Test &amp; Usabilité &nbsp; • &nbsp; Design system &nbsp; • &nbsp; Accessibilité</div></div>
+      <section id="projects">
+        <div class="projects-head"><div><div class="section-kicker">● &nbsp; Projets</div><h2>Quatre mondes,<br><em>quatre problèmes</em> à<br>résoudre.</div><p>Onze personnes. Chaque sur une planète pour découvrir les démarches, les choix et les résultats.</p></div>
+        <div class="project-grid">
+          <article class="project"><div class="project-art"></div><div class="project-info"><h3>Maréa</h3><p>Les recherches de marée, les coefficients et les zones de pêche autorisées, fiables en un coup d’œil sur la plage.</p><div class="tags"><span>Recherche terrain</span><span>Figma</span><span>UX</span></div></div></article>
+          <article class="project red"><div class="project-art"></div><div class="project-info"><h3>Récolte</h3><p>Un parcours de randonnée immersif pour les personnes âgées.</p><div class="tags"><span>Parcours glissant</span><span>Design system</span></div></div></article>
+          <article class="project red"><div class="project-art"></div><div class="project-info"><h3>Page 42</h3><p>La refonte de la médiathèque en une médiathèque municipale.</p><div class="tags"><span>Accessibilité</span><span>UI/UX</span></div></div></article>
+          <article class="project"><div class="project-art"></div><div class="project-info"><h3>Guichel</h3><p>Une borne de billetterie en gare pensée pour les voyageurs de plus de 70 ans.</p><div class="tags"><span>Expérience</span><span>Prototypage</span><span>Game design</span></div></div></article>
+        </div>
+      </section>
+      <section class="stage"><div class="stage-box"><div class="section-kicker">La prochaine étape</div><h2>Un stage, une<br>alternance, <em>un projet ?</em></h2><div class="actions"><a class="btn primary" href="#contact">Envoyer un signal →</a><a class="btn" href="#contact">Mieux me connaître</a></div></div></section>
+      <section id="about"><div class="about-grid"><div><div class="section-kicker">● &nbsp; À propos</div><h2>L’étoile au <em>centre</em><br>du système.</h2><div class="initials">A.S.</div></div><div><p class="bio"><strong>Je suis Ambre, étudiante en design UI/UX.</strong> Ce qui m’intéresse, c’est le moment où quelqu’un comprend une interface sans qu’on lui explique. J’ai choisi ce métier parce que j’aime autant écouter que dessiner. Mes projets commencent toujours sur le terrain : sur une plage, dans une médiathèque ou dans un hall de gare.</p><div class="info-grid"><div class="info-card"><strong>Recherche utilisateur</strong><span>Entretiens, observation, personas, cartes d’empathie</span></div><div class="info-card"><strong>Architecture de l’information</strong><span>Tri de cartes, arborescences, parcours utilisateur</span></div><div class="info-card"><strong>Wireframes, maquettes haute fidélité, design systems</strong></div><div class="info-card"><strong>Prototypage interactif, tests d’usabilité, itérations</strong></div><div class="info-card"><strong>Accessibilité</strong><span>Contrastes, navigation clavier, bases du RGAA</span></div><div class="info-card"><strong>Notions de code</strong><span>HTML et CSS pour parler la même langue que les devs</span></div></div></div></div></section>
+      <section id="contact"><div class="contact-grid"><div><div class="section-kicker">● &nbsp; Contact</div><h2>Envoyer un <em>signal.</em></h2><p class="bio">Une offre de stage, une alternance, une question sur un projet ? Écris-moi, je réponds à chaque message.</p></div><form><input placeholder="Nom"><input placeholder="Prénom"><input class="full" type="email" placeholder="Votre adresse électronique"><input class="full" placeholder="Sujet du projet"><textarea placeholder="Votre message..."></textarea><button class="btn primary" type="button">Envoyer le message →</button></form></div></section>
+    </main>
+    <footer><a class="brand" href="#">Ambre Schlatter</a><div class="footer-links"><a href="#projects">Projets</a><a href="#about">À propos</a><a href="#contact">Contact</a></div></footer>
+  </div>
 </body>
 </html>
